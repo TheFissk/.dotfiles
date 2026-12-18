@@ -28,6 +28,9 @@ gsettings set "$base:$path" name 'Terminal'
 gsettings set "$base:$path" command 'ghostty'
 gsettings set "$base:$path" binding '<Super>Return'
 
+# Focus follows the mouse, like Hyprland (no auto-raise)
+gsettings set org.gnome.desktop.wm.preferences focus-mode 'sloppy'
+
 # Look and behaviour
 gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
 gsettings set org.gnome.desktop.interface monospace-font-name 'CaskaydiaMono Nerd Font 10'
