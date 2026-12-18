@@ -1,0 +1,6 @@
+# Host entries live in ~/.ssh/config.local (kept in 1Password, not in this repo).
+# Included first so its settings take priority over the defaults below.
+Include ~/.ssh/config.local
+
+Host *
+	IdentityAgent ~/.1password/agent.sock

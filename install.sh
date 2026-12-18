@@ -23,6 +23,7 @@ link lazygit/config.yml      "$HOME/.config/lazygit/config.yml"
 link zed/settings.json       "$HOME/.config/zed/settings.json"
 link zed/keymap.json         "$HOME/.config/zed/keymap.json"
 link ghostty                 "$HOME/.config/ghostty"
+link ssh/config              "$HOME/.ssh/config"
 
 # The linked mise config resolves into this repo, which mise would otherwise refuse
 command -v mise &>/dev/null && mise trust -q "$DOTFILES/mise/config.toml"

@@ -28,8 +28,8 @@ Then:
 
 Copy these from the old machine by hand. They hold secrets or host details and this repo is public:
 
-- `~/.ssh/`
-- `~/.pgpass`, `~/.pg_service.conf`
+- `~/.ssh/` keys, and `~/.ssh/config.local` (host entries; 1Password Employee vault, "ssh config.local")
+- `~/.pgpass`, `~/.pg_service.conf` (1Password Employee vault, same titles)
 - `~/.claude/`, `~/.claude.json`
 - `~/Work/`, `~/Projects/`, `~/Documents/`
 
@@ -37,4 +37,5 @@ Copy these from the old machine by hand. They hold secrets or host details and t
 
 - `bash/`: `bashrc` (sourced from `~/.bashrc`), `aliases`, `inputrc`
 - `git/`, `starship/`, `mise/`, `lazygit/`, `zed/`, `ghostty/`: configs linked into `~/.config`
+- `ssh/config`: shared SSH defaults, linked to `~/.ssh/config`; includes `~/.ssh/config.local`
 - `ubuntu/`: package install and GNOME settings scripts
