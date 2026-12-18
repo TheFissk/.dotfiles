@@ -1,0 +1,32 @@
+[tools]
+# Languages
+node = "26.13.1"
+erlang = "latest"
+elixir = "latest"
+elixir-ls = "0.31.1"
+rust = "stable"
+
+# Firmware
+gcc-arm-none-eabi = "latest"
+
+# Build
+cmake = "latest"
+ninja = "latest"
+just = "latest"
+uv = "latest"
+
+# Shell and CLI
+starship = "latest"
+zoxide = "latest"
+eza = "latest"
+fzf = "latest"
+bat = "latest"
+ripgrep = "latest"
+fd = "latest"
+jq = "latest"
+btop = "latest"
+lnav = "latest"
+lazygit = "latest"
+hunk = "latest"
+
+[settings.upgrade]

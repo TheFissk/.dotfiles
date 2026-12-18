@@ -1,0 +1,56 @@
+# Aliases and functions. The first block mirrors the Omarchy defaults in use.
+
+# --- Files ---
+if command -v eza &>/dev/null; then
+  alias ls='eza -lh --group-directories-first --icons=auto'
+  alias lsa='ls -a'
+  alias lt='eza --tree --level=2 --long --icons --git'
+  alias lta='lt -a'
+fi
+alias la='ls -A'
+alias ll='ls -alF'
+
+alias ff="fzf --preview 'bat --style=numbers --color=always {}'"
+eff() { local file; file=$(ff) && [[ -n $file ]] && $EDITOR "$file" "$@"; }
+
+# cd falls back to zoxide when the directory isn't a path
+if command -v zoxide &>/dev/null; then
+  alias cd="zd"
+  zd() {
+    if (( $# == 0 )); then
+      builtin cd ~ || return
+    elif [[ -d $1 ]]; then
+      builtin cd "$1" || return
+    else
+      z "$@" || { echo "Error: Directory not found"; return 1; }
+      pwd
+    fi
+  }
+fi
+
+open() ( xdg-open "$@" >/dev/null 2>&1 & )
+
+alias ..='cd ..'
+alias ...='cd ../..'
+alias ....='cd ../../..'
+alias decompress="tar -xzf"
+compress() { tar -czf "${1%/}.tar.gz" "${1%/}"; }
+
+# --- Tools ---
+alias cx='printf "\033[2J\033[3J\033[H" && claude --permission-mode auto'
+alias d='docker'
+alias mup='MISE_MINIMUM_RELEASE_AGE=0 mise up'
+
+# --- Git ---
+alias g='git'
+alias gcm='git commit -m'
+alias gcam='git commit -a -m'
+alias gcad='git commit -a --amend'
+
+# --- Personal ---
+alias py='python3'
+alias python='python3'
+alias lg='lazygit'
+
+# wiff forge: use gh's token, looked up fresh on each call
+wiff() { GITHUB_TOKEN="${GITHUB_TOKEN:-$(gh auth token)}" command wiff "$@"; }

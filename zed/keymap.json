@@ -10,18 +10,41 @@
     "context": "Workspace",
     "bindings": {
       // "shift shift": "file_finder::Toggle"
-    }
+    },
   },
   {
-    "context": "Editor && vim_mode == insert && !menu",
+    "context": "Editor && vim_mode == insert",
     "bindings": {
-      // "j k": "vim::SwitchToNormalMode"
+      // "j k": "vim::NormalBefore"
+    },
+  },
+  {
+    "bindings": {
+      "ctrl-alt-b": "agent::Toggle"
     }
   },
   {
-    "context": "(Editor)",
+    "context": "Picker > Editor",
+    "bindings": {
+      "alt-l": "picker::ConfirmCompletion"
+    }
+  },
+  {
+    "context": "Picker > Editor",
+    "unbind": {
+      "tab": "picker::ConfirmCompletion"
+    }
+  },
+  {
+    "context": "Editor && edit_prediction && edit_prediction_mode == eager && !showing_completions",
     "bindings": {
       "alt-l": "editor::AcceptEditPrediction"
+    }
+  },
+  {
+    "context": "Editor && edit_prediction && edit_prediction_mode == eager && !showing_completions",
+    "unbind": {
+      "tab": "editor::AcceptEditPrediction"
     }
   }
 ]
