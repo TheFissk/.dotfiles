@@ -32,6 +32,12 @@ section_apt() {
     build-essential git git-lfs curl wget gpg unzip wl-clipboard \
     python3-serial rsync postgresql-client ansible dnsutils nmap \
     gnome-tweaks gnome-shell-extension-manager
+
+  # mise compiles Erlang from source, so these must be in place before the tools
+  # section. inotify-tools is for Phoenix live reload, libudev-dev for USB/serial builds.
+  sudo apt-get install -y \
+    autoconf m4 libncurses-dev libssl-dev \
+    libudev-dev pkg-config inotify-tools
 }
 
 section_repos() {
@@ -45,13 +51,11 @@ section_repos() {
     "deb [arch=$arch signed-by=$KEYRINGS/docker.gpg] https://download.docker.com/linux/ubuntu $CODENAME stable"
   add_repo tailscale "https://pkgs.tailscale.com/stable/ubuntu/$CODENAME.noarmor.gpg" \
     "deb [signed-by=$KEYRINGS/tailscale.gpg] https://pkgs.tailscale.com/stable/ubuntu $CODENAME main"
-  add_repo microsoft-prod https://packages.microsoft.com/keys/microsoft.asc \
-    "deb [arch=$arch signed-by=$KEYRINGS/microsoft-prod.gpg] https://packages.microsoft.com/ubuntu/$RELEASE/prod $CODENAME main"
   add_repo google-chrome https://dl.google.com/linux/linux_signing_key.pub \
     "deb [arch=$arch signed-by=$KEYRINGS/google-chrome.gpg] https://dl.google.com/linux/chrome/deb/ stable main"
 
   sudo apt-get update
-  sudo apt-get install -y 1password 1password-cli gh tailscale intune-portal google-chrome-stable \
+  sudo apt-get install -y 1password 1password-cli gh tailscale google-chrome-stable \
     docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
   sudo usermod -aG docker,dialout,plugdev "$USER"
 

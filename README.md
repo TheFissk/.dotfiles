@@ -1,6 +1,6 @@
 # .dotfiles
 
-Configs and setup scripts for Ubuntu 26.04 LTS with GNOME (Intune-managed work laptop).
+Configs and setup scripts for Ubuntu 26.04 LTS with GNOME.
 The shell config recreates the Omarchy bash defaults used on the previous Arch machine.
 CLI tools and languages are managed by mise (`mise/config.toml`).
 
@@ -17,7 +17,6 @@ ubuntu/gnome.sh                # keybindings and GNOME settings
 
 Then:
 
-- Enroll the laptop with the Intune app (`intune-portal`).
 - Install the Nerd Font used by Ghostty and Zed: CaskaydiaMono Nerd Font from nerdfonts.com, into `~/.local/share/fonts`.
 - `sudo ubuntu-drivers install` for the NVIDIA driver; DisplayLink driver from synaptics.com.
 - Sign in to 1Password and turn on its SSH agent and CLI integration (git commit signing uses `op-ssh-sign`).
